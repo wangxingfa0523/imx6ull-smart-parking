@@ -10,7 +10,7 @@
 
 ```text
 imx6ull-smart-parking/
-├── video_server/            # 运行在开发板上的视频与声光控制程序
+├── video_server/            # 运行在开发板上的视频与控制程序
 │   ├── video_server.pro     # 板端 qmake 工程
 │   ├── main.cpp             # 板端程序入口
 │   ├── capture_thread.cpp   # V4L2 采集、本地预览和 UDP 视频广播
@@ -80,46 +80,6 @@ flowchart LR
 | 数据存储 | SQLite。管理端启动时在工作目录创建 `plate.db`，抓拍照片保存在同一目录下的 `captures/`。 |
 | 车牌识别 | 百度智能云车牌识别 API。使用「登记」和「测试」前，需为已开通服务的应用配置 API Key 和 Secret Key。 |
 
-### 构建与启动
 
-**管理端**　在 Linux 开发机的仓库根目录执行以下命令。
 
-```sh
-mkdir -p build/my_Qt2
-cd build/my_Qt2
-qmake ../../my_Qt2/my_Qt2.pro
-make -j2
-```
 
-在同一 Bash 会话中设置登录凭据。
-
-```bash
-read -rp '停车场登录账号：' PARKING_USERNAME
-read -rsp '停车场登录密码：' PARKING_PASSWORD && echo
-export PARKING_USERNAME PARKING_PASSWORD
-```
-
-需要在线识别车牌时，再设置百度 OCR 凭据。
-
-```bash
-read -rsp '百度 OCR API Key：' BAIDU_OCR_API_KEY && echo
-read -rsp '百度 OCR Secret Key：' BAIDU_OCR_SECRET_KEY && echo
-export BAIDU_OCR_API_KEY BAIDU_OCR_SECRET_KEY
-```
-
-在当前编译目录运行 `./my_Qt2`。登录界面可选用工作目录中的 `5.jpg` 作为背景图。
-
-**视频端**　在另一个终端加载开发板 SDK 的环境，确认 `qmake` 来自该 SDK，再从仓库根目录执行以下命令。
-
-```sh
-mkdir -p build/video_server
-cd build/video_server
-qmake ../../video_server/video_server.pro
-make -j2
-```
-
-将生成的 `video_server` 部署到开发板，在板上运行 `./video_server`。勾选「开启广播」并点击「开始采集摄像头数据」后，登录管理端即可查看画面。使用「登记」或「测试」时，对应图片会发送到百度车牌识别服务。
-
-### 版权与许可
-
-`video_server/` 中的摄像头采集与主窗口源码保留了 Deng Zhimao 的原始版权声明。`my_Qt2/` 目前未指定开源许可证。
