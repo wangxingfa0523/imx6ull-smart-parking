@@ -1,0 +1,25 @@
+# Qt / qmake
+*.pro.user*
+.qmake.stash
+Makefile
+Makefile.*
+*.o
+moc_*.cpp
+moc_predefs.h
+ui_*.h
+qrc_*.cpp
+build*/
+my_Qt2/my_Qt2
+video_server/video_server
+
+# Local credentials and runtime data
+.env
+.env.*
+*.db
+*.db-*
+captures/
+license/
+picture/
+*.jpg
+*.jpeg
+*.tar.gz
